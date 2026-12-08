@@ -1,6 +1,6 @@
 ---
 name: metodo
-description: "Método de trabajo propio: causa raíz antes de arreglar, verificar antes de dar por terminado y acordar el diseño antes de construir algo nuevo. Usar al depurar un fallo que no es obvio, al construir una función o producto nuevo, o en cambios de varios pasos. No usar en preguntas, ajustes pequeños ni tareas mecánicas."
+description: "Método de trabajo propio: causa raíz antes de arreglar, verificar antes de dar por terminado y acordar el diseño antes de construir algo nuevo. Usar al depurar un error raro o intermitente, en una lluvia de ideas o un plan de implementación, al construir una función o producto nuevo, o en cambios de varios pasos. No usar en preguntas, ajustes pequeños ni tareas mecánicas."
 ---
 
 # Método
