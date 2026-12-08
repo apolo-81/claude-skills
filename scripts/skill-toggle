@@ -24,7 +24,9 @@ GROUPS[vercel]="vercel-essentials"
 GROUPS[scroll]="scroll-craft"
 # parked: sin uso en ningun proyecto actual (auditoria 2026-10-01). Fuera de "all". Reactivar: skill-toggle parked on
 GROUPS[parked]="cms-integration pwa-patterns ghl-integration n8n-ai-agents n8n-to-api ui-designer"
-GROUP_ORDER="audit market dev n8n design web vercel scroll parked"
+# webdev: sin uso en 45 sesiones (2026-11-09 a 12-08). Reactivar: skill-toggle webdev on, o una sola: skill-toggle <skill> on
+GROUPS[webdev]="auth-patterns background-jobs chatbot-widget data-viz-dashboard email-templates-builder error-monitoring express-api form-handling landing-page-builder market pdf-generation performance-next prisma-orm pro-presentations remotion saas-boilerplate supabase-stack testing-patterns webhook-integration web-animations seo-core vercel-essentials"
+GROUP_ORDER="audit market dev n8n design web vercel scroll parked webdev"
 GROUPS[all]="${GROUPS[audit]} ${GROUPS[dev]} ${GROUPS[n8n]} ${GROUPS[design]} ${GROUPS[web]} ${GROUPS[vercel]}"
 
 # ─── Colores ────────────────────────────────────────────────────────────────
