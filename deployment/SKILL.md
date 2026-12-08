@@ -6,14 +6,14 @@ description: >
   Firebase Hosting; Railway solo como legado. Variables de entorno, dominios, health checks, CI/CD y rollback.
   Usar cuando: "deploy", "subir a producción", "Vercel", "Hostinger", "Render", "Coolify", "VPS", "Docker Compose", "Caddy",
   "sslip.io", "dominio custom", "variables de entorno", "health check", "GitHub Actions deploy", "FTP", "rollback".
-  Do NOT use for: Vercel a profundidad (CLI avanzado, monorepo, OIDC: vercel-essentials).
+  Do NOT use for: Vercel a profundidad (CLI avanzado, monorepo, OIDC).
 ---
 
 # Deployment: elige la plataforma primero
 
 | Proyecto | Plataforma | Léelo |
 |---|---|---|
-| Next.js / React con auth o BD (CRM, AULA frontend) | **Vercel** (CD por Git) | `references/railway-vercel.md` §2, §5-7 y la skill `vercel-essentials` |
+| Next.js / React con auth o BD (CRM, AULA frontend) | **Vercel** (CD por Git) | `references/railway-vercel.md` §2, §5-7 |
 | Sitio Vue/estático de cliente | **Hostinger** (subcarpeta de revisión o raíz) con ZIP o FTPS | `references/hostinger-static.md` |
 | API Express + MySQL/SQLite (lms-core backend, AINCO) | **Render** (free: duerme, sin shell) | `references/render-mysql.md` |
 | Producto multi-tenant con Postgres, mismo origen, RLS (Jornada, Despacho Contable) | **VPS + Coolify** o Docker Compose + Caddy | `references/vps-coolify.md` |

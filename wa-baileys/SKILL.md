@@ -77,7 +77,7 @@ Fuente: incidentes reales documentados en la memoria del usuario (verificados ha
 - `better-sqlite3`: **`db.prepare()` dentro de una transaction activa lanza error**. Prepara los statements antes de abrirla.
 - Scheduler serial con lease en SQLite para no duplicar el envío si dos procesos arrancan.
 - Respalda la carpeta de sesión antes de cualquier limpieza; nunca la guardes en git (ver `.env` y `.gitignore`).
-- El transporte de cola a escala (BullMQ, Redis) vive en la skill `background-jobs`; la API HTTP en `express-api`.
+- El transporte de cola a escala (BullMQ, Redis) vive en la skill `background-jobs`; la API HTTP en `express-api` (ambas apagadas: `skill-toggle <skill> on`).
 
 ## Skills relacionadas
-`background-jobs` (colas y anti-ban a escala), `express-api` (API y auth), `deployment` (systemd, VPS).
+`deployment` (systemd, VPS). Apagadas: `background-jobs` (colas y anti-ban a escala), `express-api` (API y auth).

@@ -6,7 +6,7 @@ description: >
   Destilado de ADMANMEX, UNICL, SEMECPRO, ACMI, Rancho el Sueño y Agave.
   Usar cuando: "sitio en Vue", "landing Vue 3", "Vite + SCSS", "prerender", "deploy a Hostinger", "VITE_BASE_PATH",
   "subcarpeta qro26.shop", ".htaccess SPA", "aviso de privacidad", "widget de WhatsApp", "sitio para cliente en 5 días".
-  Do NOT use for: apps con auth y base de datos (React/Next.js: auth-patterns, supabase-stack), ni para Next.js.
+  Do NOT use for: apps con auth y base de datos (React/Next.js), ni para Next.js.
 ---
 
 # Sitios Vue 3 para clientes
@@ -73,4 +73,4 @@ En `ubuntu-24.04` Playwright necesita el fix de AppArmor; ver el workflow del pr
 - Guarda los paquetes en `deploy/` dentro del repo y excluye del commit lo que no sea código (`/marketing/`, `reports/`).
 
 ## Skills relacionadas
-`deployment` (referencias por plataforma), `seo-core`, `performance-next` (CWV, aplica también a Vue), `web-animations`, `scroll-craft`.
+`deployment` (referencias por plataforma). Apagadas, se encienden con `skill-toggle <skill> on`: `seo-core`, `performance-next` (CWV, aplica también a Vue), `web-animations`, `scroll-craft`.

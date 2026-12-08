@@ -1,6 +1,6 @@
 ---
 name: hyperframes-fx-catalog
-description: Recetas de efectos para videos hechos con HyperFrames en el trabajo de Apolo (UNICL, Jornada, Apolo Tek, AMPLIFICA, clientes; WhatsApp Status 9:16), con el bloque del catálogo que de verdad sirve y las reglas de marca y de promesas. Usar cuando un video de HyperFrames necesite un tablero split-flap, checklist que se marca, ticket o cotización, chat tipo WhatsApp, titular cinético, transición con causa, antes/después o mockup de teléfono, o cuando se pida «más vistoso/profesional». Va encima de /hyperframes, no lo sustituye. No usar para animación web (React/CSS: web-animations) ni para Remotion.
+description: Recetas de efectos para videos hechos con HyperFrames en el trabajo de Apolo (UNICL, Jornada, Apolo Tek, AMPLIFICA, clientes; WhatsApp Status 9:16), con el bloque del catálogo que de verdad sirve y las reglas de marca y de promesas. Usar cuando un video de HyperFrames necesite un tablero split-flap, checklist que se marca, ticket o cotización, chat tipo WhatsApp, titular cinético, transición con causa, antes/después o mockup de teléfono, o cuando se pida «más vistoso/profesional». Va encima de /hyperframes, no lo sustituye. No usar para animación web (React/CSS) ni para Remotion.
 ---
 
 # Catálogo de efectos (HyperFrames)
