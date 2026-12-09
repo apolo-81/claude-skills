@@ -57,6 +57,9 @@ Recetas en `references/recetas.md`; API de build123d en `references/build123d.md
    [--base-forma contorno|rect|circulo] [--base 2.0] [--margen 2.5] [--salida carpeta]`
 3. Revisar la vista (planta): que el texto se lea, no esté volteado y la base sea una sola pieza.
 CANVAS: 4 colores por unidad, contando la base.
+Al entregar un 3MF, avisar: el archivo solo asigna ranuras; **el material de cada ranura lo pone el slicer**.
+Todas las usadas deben ser del mismo (p. ej. «Elegoo PLA Silk @ECC2»). Si sale «Selected nozzle temperatures are
+incompatible», hay materiales mezclados: cambiar la ranura, no desactivar la restricción.
 
 ## Figurillas
 Esta skill **no esculpe ni genera** personajes: parte de una malla (GLB/OBJ/STL) descargada o generada.
