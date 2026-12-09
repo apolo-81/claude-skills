@@ -24,6 +24,16 @@ _REL = ('<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://sche
         '<Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
 
 
+def _soldar(vertices, caras):
+    """Une vértices que caen en el mismo punto y quita los triángulos que quedan sin área.
+    Sin esto ElegooSlicer marca «non-manifold edges» en el 3MF aunque el STL salga bien."""
+    puntos = np.round(np.asarray(vertices), 5).astype(np.float32)
+    unicos, idx = np.unique(puntos, axis=0, return_inverse=True)
+    f = idx.ravel()[np.asarray(caras)]
+    f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+    return unicos, f
+
+
 def escribir(ruta: Path, titulo: str, partes: list, cama: list) -> None:
     """partes = [(nombre, trimesh), ...] en coordenadas comunes; el orden define el extrusor."""
     todos = np.vstack([m.vertices for _, m in partes])
@@ -31,8 +41,9 @@ def escribir(ruta: Path, titulo: str, partes: list, cama: list) -> None:
     centro = np.array([(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, mn[2]])
     objetos, componentes, config = [], [], []
     for i, (nombre, m) in enumerate(partes, 1):
-        v = "".join(f'<vertex x="{x:.5f}" y="{y:.5f}" z="{z:.5f}"/>' for x, y, z in m.vertices - centro)
-        t = "".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in m.faces)
+        pts, caras = _soldar(m.vertices - centro, m.faces)
+        v = "".join(f'<vertex x="{x:.5f}" y="{y:.5f}" z="{z:.5f}"/>' for x, y, z in pts)
+        t = "".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in caras)
         objetos.append(f'<object id="{i}" type="model"><mesh><vertices>{v}</vertices><triangles>{t}</triangles></mesh></object>')
         componentes.append(f'<component objectid="{i}"/>')
         config.append(f'<part id="{i}" subtype="normal_part"><metadata key="name" value={quoteattr(nombre)}/>'
@@ -82,6 +93,9 @@ def verificar(ruta: Path) -> int:
         if r.returncode:
             print(f"GRAVE: ElegooSlicer --info salió con {r.returncode}")
             return 2
+        if re.search(r"manifold = no|open_edges", r.stdout):
+            print("GRAVE: malla con bordes abiertos según ElegooSlicer")
+            return 2
         if ruta.suffix.lower() == ".3mf":
             salida = Path(tmp) / "ida_y_vuelta.3mf"
             subprocess.run([str(app), "--export-3mf", str(salida), str(ruta)], cwd=tmp, capture_output=True,
@@ -124,8 +138,9 @@ def escribir_placas(ruta: Path, placas: list, cama: list, separacion: float = 8.
                 n += 1
                 raiz = total + n
                 v = m.vertices - [m.bounds[:, 0].mean(), m.bounds[:, 1].mean(), m.bounds[0][2]]
+                v, caras = _soldar(v, m.faces)
                 vs = "".join(f'<vertex x="{a:.5f}" y="{b:.5f}" z="{c:.5f}"/>' for a, b, c in v)
-                ts = "".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in m.faces)
+                ts = "".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in caras)
                 mallas.append(f'<object id="{n}" type="model"><mesh><vertices>{vs}</vertices><triangles>{ts}</triangles></mesh></object>')
                 grupos.append(f'<object id="{raiz}" type="model"><components><component objectid="{n}"/></components></object>')
                 cx = origen[0] + (cama[0] - ancho_fila) / 2 + px + m.extents[0] / 2
