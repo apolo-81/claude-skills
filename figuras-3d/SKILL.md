@@ -74,6 +74,13 @@ Esta skill **no esculpe ni genera** personajes: parte de una malla (GLB/OBJ/STL)
 5. Ajustes: capa 0.08–0.12, soportes de árbol, sin soportes sobre el rostro. No se pasa el color del modelo:
    para multicolor, pintar en ElegooSlicer.
 
+## Varias camas
+Para separar por color sin torre de purga: `mf3.escribir_placas(ruta, [[(nombre, trimesh, extrusor, {ajustes})], ...], cama, proyecto=...)`
+Sin `proyecto` (project_settings) las camas se pierden; tomar `proyecto_cc2.json` del ejemplo (2 filamentos PLA Silk).
+Verificar con `elegooslicer --slice 0 --export-3mf salida.3mf entrada.3mf` y leer `Metadata/slice_info.config`.
+
+(importar `scripts/mf3.py`; ejemplo en `~/Documents/Projects/products/soporte-audifonos/camas.py`).
+
 ## STL existentes
 `S info|reparar|apoyar|cara-abajo p.stl [out]` · `escalar --factor|--medida x=100` · `rotar --grados x=90` ·
 `espejo --eje x` · `cortar p.stl prefijo --plano z=10` · `unir|restar|intersecar a.stl b.stl out.stl`.
