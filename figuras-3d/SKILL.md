@@ -22,7 +22,8 @@ No leer los `.py` de `scripts/`: la interfaz está aquí.
 2. Antes de modelar, preguntar solo lo que falte: uso, medidas críticas (¿con vernier?), cómo se fija,
    carga y ambiente. Para objetos cotidianos pedir **foto de referencia** (si es para medir, con cinta métrica).
 3. Cotas de productos reales: buscarlas y anotar la fuente en el parámetro. No adivinar.
-4. Guardar en la carpeta del proyecto del usuario, no en temporales.
+4. Guardar cada producto en `~/Documents/Projects/products/impresion-3d/<producto>/` y sumarlo a su `README.md`;
+   nunca en temporales.
 
 ## Elegir ruta
 | Pedido | Ruta |
@@ -79,7 +80,7 @@ Para separar por color sin torre de purga: `mf3.escribir_placas(ruta, [[(nombre,
 Sin `proyecto` (project_settings) las camas se pierden; tomar `proyecto_cc2.json` del ejemplo (2 filamentos PLA Silk).
 Verificar con `elegooslicer --slice 0 --export-3mf salida.3mf entrada.3mf` y leer `Metadata/slice_info.config`.
 
-(importar `scripts/mf3.py`; ejemplo en `~/Documents/Projects/products/soporte-audifonos/camas.py`).
+(importar `scripts/mf3.py`; ejemplo en `~/Documents/Projects/products/impresion-3d/soporte-audifonos/camas.py`).
 
 ## STL existentes
 `S info|reparar|apoyar|cara-abajo p.stl [out]` · `escalar --factor|--medida x=100` · `rotar --grados x=90` ·
